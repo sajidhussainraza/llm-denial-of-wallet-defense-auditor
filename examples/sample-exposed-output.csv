@@ -1,0 +1,8 @@
+app_id,criticality,app_score,check,severity,weight,finding,fix
+llm-app-exposed,critical,28,token_budget_per_request,critical,16,No per-request token budget,Cap input + output tokens per request and per session.
+llm-app-exposed,critical,28,monthly_spend_cap,high,14,No monthly spend cap,Set a hard provider-side monthly budget that stops traffic.
+llm-app-exposed,critical,28,anomaly_alerting,high,12,No cost anomaly alerting,Alert on spend velocity (e.g. 2x baseline in an hour).
+llm-app-exposed,critical,28,retry_backoff_capped,medium,8,Retries not capped with backoff,"Cap retries, add exponential backoff with jitter, no retry storms."
+llm-app-exposed,critical,28,bot_challenge_on_abuse,medium,8,No bot challenge on abuse signals,Add CAPTCHA / proof-of-work / auth step-up when abuse is detected.
+llm-app-exposed,critical,28,cost_dashboard_reviewed,medium,7,Cost dashboard not reviewed on a schedule,Review per-feature and per-user cost weekly; tag spend by feature.
+llm-app-exposed,critical,28,kill_switch,medium,7,No tested kill switch,"Keep a one-action switch that disables the LLM feature, and test it."

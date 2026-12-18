@@ -1,0 +1,15 @@
+{
+  "organization": "Example Organization",
+  "overall_score": 100.0,
+  "grade": "A",
+  "verdict": "HARDENED",
+  "apps": [
+    {
+      "id": "llm-app-hardened",
+      "criticality": "critical",
+      "score": 100,
+      "grade": "A",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+LLM Denial-of-Wallet Defense Audit - Example Organization
+Overall: 0.0/100  Grade F  Verdict: CRITICAL
+
+[llm-app-critical] criticality=critical score=0/100 grade=F
+  - (critical, -18) No per-user rate limit. Fix: Limit requests per user/IP/API key per minute and per day.
+  - (critical, -16) No per-request token budget. Fix: Cap input + output tokens per request and per session.
+  - (high, -14) No monthly spend cap. Fix: Set a hard provider-side monthly budget that stops traffic.
+  - (high, -12) No cost anomaly alerting. Fix: Alert on spend velocity (e.g. 2x baseline in an hour).
+  - (high, -10) max_output_tokens not capped. Fix: Always set a sane max_output_tokens on every call.
+  - (medium, -8) Retries not capped with backoff. Fix: Cap retries, add exponential backoff with jitter, no retry storms.
+  - (medium, -8) No bot challenge on abuse signals. Fix: Add CAPTCHA / proof-of-work / auth step-up when abuse is detected.
+  - (medium, -7) Cost dashboard not reviewed on a schedule. Fix: Review per-feature and per-user cost weekly; tag spend by feature.
+  - (medium, -7) No tested kill switch. Fix: Keep a one-action switch that disables the LLM feature, and test it.

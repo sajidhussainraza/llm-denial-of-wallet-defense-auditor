@@ -1,0 +1,79 @@
+{
+  "organization": "Example Organization",
+  "overall_score": 0.0,
+  "grade": "F",
+  "verdict": "CRITICAL",
+  "apps": [
+    {
+      "id": "llm-app-critical",
+      "criticality": "critical",
+      "score": 0,
+      "grade": "F",
+      "findings": [
+        {
+          "check": "per_user_rate_limit",
+          "severity": "critical",
+          "weight": 18,
+          "finding": "No per-user rate limit",
+          "fix": "Limit requests per user/IP/API key per minute and per day."
+        },
+        {
+          "check": "token_budget_per_request",
+          "severity": "critical",
+          "weight": 16,
+          "finding": "No per-request token budget",
+          "fix": "Cap input + output tokens per request and per session."
+        },
+        {
+          "check": "monthly_spend_cap",
+          "severity": "high",
+          "weight": 14,
+          "finding": "No monthly spend cap",
+          "fix": "Set a hard provider-side monthly budget that stops traffic."
+        },
+        {
+          "check": "anomaly_alerting",
+          "severity": "high",
+          "weight": 12,
+          "finding": "No cost anomaly alerting",
+          "fix": "Alert on spend velocity (e.g. 2x baseline in an hour)."
+        },
+        {
+          "check": "max_output_tokens_capped",
+          "severity": "high",
+          "weight": 10,
+          "finding": "max_output_tokens not capped",
+          "fix": "Always set a sane max_output_tokens on every call."
+        },
+        {
+          "check": "retry_backoff_capped",
+          "severity": "medium",
+          "weight": 8,
+          "finding": "Retries not capped with backoff",
+          "fix": "Cap retries, add exponential backoff with jitter, no retry storms."
+        },
+        {
+          "check": "bot_challenge_on_abuse",
+          "severity": "medium",
+          "weight": 8,
+          "finding": "No bot challenge on abuse signals",
+          "fix": "Add CAPTCHA / proof-of-work / auth step-up when abuse is detected."
+        },
+        {
+          "check": "cost_dashboard_reviewed",
+          "severity": "medium",
+          "weight": 7,
+          "finding": "Cost dashboard not reviewed on a schedule",
+          "fix": "Review per-feature and per-user cost weekly; tag spend by feature."
+        },
+        {
+          "check": "kill_switch",
+          "severity": "medium",
+          "weight": 7,
+          "finding": "No tested kill switch",
+          "fix": "Keep a one-action switch that disables the LLM feature, and test it."
+        }
+      ]
+    }
+  ]
+}

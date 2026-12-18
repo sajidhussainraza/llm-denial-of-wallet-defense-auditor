@@ -1,0 +1,2 @@
+app_id,criticality,app_score,check,severity,weight,finding,fix
+llm-app-hardened,critical,100,,,,No findings,

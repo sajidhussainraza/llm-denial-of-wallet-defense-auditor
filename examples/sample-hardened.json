@@ -1,0 +1,18 @@
+{
+  "organization": "Example Organization",
+  "llm_apps": [
+    {
+      "id": "llm-app-hardened",
+      "criticality": "critical",
+      "per_user_rate_limit": true,
+      "token_budget_per_request": true,
+      "monthly_spend_cap": true,
+      "anomaly_alerting": true,
+      "max_output_tokens_capped": true,
+      "retry_backoff_capped": true,
+      "bot_challenge_on_abuse": true,
+      "cost_dashboard_reviewed": true,
+      "kill_switch": true
+    }
+  ]
+}

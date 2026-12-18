@@ -1,0 +1,5 @@
+LLM Denial-of-Wallet Defense Audit - Example Organization
+Overall: 100.0/100  Grade A  Verdict: HARDENED
+
+[llm-app-hardened] criticality=critical score=100/100 grade=A
+  No findings. All denial-of-wallet controls declared.
